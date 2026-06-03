@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Phone, Copy, Check, Send, MessageSquare } from "lucide-react";
+import { Mail, Phone, Copy, Check, Send, MessageSquare, Github, Linkedin, Award } from "lucide-react";
 import { useState } from "react";
 
 export default function Contact() {
@@ -77,13 +77,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 relative overflow-hidden bg-background">
-      {/* Premium Background Glow Effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.03),transparent_70%)] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-primary/10 blur-[130px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-secondary/10 blur-[100px] rounded-full pointer-events-none" />
+    <section id="contact" className="py-32 relative overflow-hidden bg-transparent">
+      {/* Background Glow Effects */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.02),transparent_70%)] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-indigo-50/40 blur-[130px] rounded-full pointer-events-none" />
 
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+      <div className="container mx-auto px-6 md:px-12 relative z-10 max-w-6xl">
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -92,9 +91,9 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <div className="text-secondary font-mono text-sm tracking-wider uppercase mb-3">05. What's Next?</div>
+          <div className="text-indigo-600 font-mono text-sm tracking-wider uppercase mb-3">05. What's Next?</div>
           <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight text-gradient-premium">Get In Touch</h2>
-          <p className="text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Let's build something extraordinary together. My inbox is always open. Whether you have a project idea, want to discuss AI, or just want to connect, feel free to reach out!
           </p>
         </motion.div>
@@ -106,53 +105,53 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5 space-y-8"
+            className="lg:col-span-5 space-y-6"
           >
-            <h3 className="text-2xl font-bold tracking-tight text-foreground font-mono text-sm uppercase text-secondary">
+            <h3 className="text-sm font-mono uppercase tracking-wider text-indigo-600 font-bold">
               &lt;Contact Details /&gt;
             </h3>
 
             {/* Email Card */}
-            <div className="glass-card p-6 rounded-xl border border-border relative overflow-hidden group hover:border-primary/40 transition-colors duration-300">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full pointer-events-none transition-all duration-300 group-hover:bg-primary/10" />
+            <div className="bg-white/70 border border-slate-100 p-6 rounded-3xl relative overflow-hidden group hover:border-indigo-600/10 hover:shadow-[0_15px_30px_rgba(99,102,241,0.04)] transition-all duration-300">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-50/30 rounded-bl-full pointer-events-none transition-all duration-300 group-hover:bg-indigo-50/50" />
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-primary/10 text-primary mt-1">
-                  <Mail size={24} />
+                <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 mt-1">
+                  <Mail size={22} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm text-foreground/50 font-mono mb-1">Email Me</div>
-                  <a href={`mailto:${email}`} className="font-semibold text-base md:text-lg text-foreground hover:text-primary transition-colors block truncate">
+                  <div className="text-xs text-slate-400 font-mono mb-1">Email Me</div>
+                  <a href={`mailto:${email}`} className="font-bold text-base md:text-lg text-slate-800 hover:text-indigo-600 transition-colors block truncate">
                     {email}
                   </a>
                   <button
                     onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-secondary hover:text-primary transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-indigo-600 hover:text-indigo-700 transition-colors cursor-pointer font-bold"
                     aria-label="Copy email address"
                   >
-                    {copied ? <Check size={14} className="text-green-400" /> : <Copy size={14} />}
-                    {copied ? "Copied to clipboard!" : "Copy address"}
+                    {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                    {copied ? "Copied address!" : "Copy address"}
                   </button>
                 </div>
               </div>
             </div>
 
             {/* Phone & WhatsApp Card */}
-            <div className="glass-card p-6 rounded-xl border border-border relative overflow-hidden group hover:border-secondary/40 transition-colors duration-300">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-secondary/5 rounded-bl-full pointer-events-none transition-all duration-300 group-hover:bg-secondary/10" />
+            <div className="bg-white/70 border border-slate-100 p-6 rounded-3xl relative overflow-hidden group hover:border-indigo-600/10 hover:shadow-[0_15px_30px_rgba(99,102,241,0.04)] transition-all duration-300">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-50/30 rounded-bl-full pointer-events-none transition-all duration-300 group-hover:bg-indigo-50/50" />
               <div className="flex items-start gap-4">
-                <div className="p-3 rounded-lg bg-secondary/10 text-secondary mt-1">
-                  <Phone size={24} />
+                <div className="p-3 rounded-2xl bg-indigo-50 text-indigo-600 mt-1">
+                  <Phone size={22} />
                 </div>
                 <div className="flex-1">
-                  <div className="text-sm text-foreground/50 font-mono mb-1">Call / WhatsApp</div>
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="font-semibold text-base md:text-lg text-foreground hover:text-secondary transition-colors block">
+                  <div className="text-xs text-slate-400 font-mono mb-1">Call / WhatsApp</div>
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="font-bold text-base md:text-lg text-slate-800 hover:text-indigo-600 transition-colors block">
                     {phone}
                   </a>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-green-400 hover:text-green-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 mt-3 text-xs font-mono text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer font-bold"
                     aria-label="Chat on WhatsApp"
                   >
                     <MessageSquare size={14} />
@@ -163,32 +162,38 @@ export default function Contact() {
             </div>
 
             {/* Social Grid */}
-            <div className="pt-4">
-              <div className="text-sm text-foreground/50 font-mono mb-4 uppercase tracking-wider">Follow Me</div>
-              <div className="flex items-center gap-4">
+            <div className="pt-4 space-y-4">
+              <div className="text-xs text-slate-400 font-mono uppercase tracking-wider font-bold">Connect on Socials</div>
+              <div className="grid grid-cols-3 gap-4">
                 <a 
                   href="https://github.com/saksham-1326" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-foreground/75 hover:text-primary hover:border-primary/50 hover:shadow-[0_0_15px_rgba(139,92,246,0.3)] transition-all duration-300 cursor-pointer"
+                  className="p-4 bg-white/70 border border-slate-100 rounded-2xl flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-indigo-600 hover:border-indigo-600/10 hover:shadow-[0_10px_25px_rgba(99,102,241,0.03)] transition-all duration-300 cursor-pointer"
                   aria-label="GitHub Profile"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                  </svg>
+                  <Github size={20} />
+                  <span className="text-[10px] font-mono font-bold">GitHub</span>
                 </a>
                 <a 
                   href="https://www.linkedin.com/in/saksham-sharma-999b0432a/" 
                   target="_blank" 
                   rel="noreferrer" 
-                  className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center text-foreground/75 hover:text-secondary hover:border-secondary/50 hover:shadow-[0_0_15px_rgba(6,182,212,0.3)] transition-all duration-300 cursor-pointer"
+                  className="p-4 bg-white/70 border border-slate-100 rounded-2xl flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-indigo-600 hover:border-indigo-600/10 hover:shadow-[0_10px_25px_rgba(99,102,241,0.03)] transition-all duration-300 cursor-pointer"
                   aria-label="LinkedIn Profile"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
+                  <Linkedin size={20} />
+                  <span className="text-[10px] font-mono font-bold">LinkedIn</span>
+                </a>
+                <a 
+                  href="https://leetcode.com/saksham-sharma" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="p-4 bg-white/70 border border-slate-100 rounded-2xl flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-indigo-600 hover:border-indigo-600/10 hover:shadow-[0_10px_25px_rgba(99,102,241,0.03)] transition-all duration-300 cursor-pointer"
+                  aria-label="LeetCode Profile"
+                >
+                  <Award size={20} />
+                  <span className="text-[10px] font-mono font-bold">LeetCode</span>
                 </a>
               </div>
             </div>
@@ -202,10 +207,10 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-7"
           >
-            <div className="glass-card p-8 rounded-2xl border border-border relative overflow-hidden">
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-accent" />
+            <div className="bg-white/80 border border-slate-100 p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.02)] relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 to-purple-600" />
               
-              <h3 className="text-2xl font-bold mb-6 tracking-tight text-foreground font-mono text-sm uppercase text-primary">
+              <h3 className="text-sm font-mono uppercase tracking-wider text-indigo-600 mb-6 font-bold">
                 &lt;Send Message /&gt;
               </h3>
 
@@ -213,8 +218,8 @@ export default function Contact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Name Input */}
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-mono text-foreground/70 block">
-                      Name <span className="text-primary">*</span>
+                    <label htmlFor="name" className="text-xs font-mono text-slate-500 font-bold block">
+                      Name <span className="text-indigo-600">*</span>
                     </label>
                     <input
                       id="name"
@@ -225,14 +230,14 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Your Name"
                       disabled={isSubmitting || isSuccess}
-                      className="w-full bg-background/50 border border-border focus:border-primary focus:ring-1 focus:ring-primary rounded-lg px-4 py-3 text-foreground transition-all duration-300 outline-none placeholder:text-foreground/30 font-sans"
+                      className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
                     />
                   </div>
 
                   {/* Email Input */}
                   <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-mono text-foreground/70 block">
-                      Email Address <span className="text-primary">*</span>
+                    <label htmlFor="email" className="text-xs font-mono text-slate-500 font-bold block">
+                      Email Address <span className="text-indigo-600">*</span>
                     </label>
                     <input
                       id="email"
@@ -243,14 +248,14 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="name@example.com"
                       disabled={isSubmitting || isSuccess}
-                      className="w-full bg-background/50 border border-border focus:border-primary focus:ring-1 focus:ring-primary rounded-lg px-4 py-3 text-foreground transition-all duration-300 outline-none placeholder:text-foreground/30 font-sans"
+                      className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
                     />
                   </div>
                 </div>
 
                 {/* Subject Input */}
                 <div className="space-y-2">
-                  <label htmlFor="subject" className="text-sm font-mono text-foreground/70 block">
+                  <label htmlFor="subject" className="text-xs font-mono text-slate-500 font-bold block">
                     Subject
                   </label>
                   <input
@@ -261,14 +266,14 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="What's this about?"
                     disabled={isSubmitting || isSuccess}
-                    className="w-full bg-background/50 border border-border focus:border-primary focus:ring-1 focus:ring-primary rounded-lg px-4 py-3 text-foreground transition-all duration-300 outline-none placeholder:text-foreground/30 font-sans"
+                    className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
                   />
                 </div>
 
                 {/* Message Textarea */}
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-sm font-mono text-foreground/70 block">
-                    Message <span className="text-primary">*</span>
+                  <label htmlFor="message" className="text-xs font-mono text-slate-500 font-bold block">
+                    Message <span className="text-indigo-600">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -279,7 +284,7 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Write your message here..."
                     disabled={isSubmitting || isSuccess}
-                    className="w-full bg-background/50 border border-border focus:border-primary focus:ring-1 focus:ring-primary rounded-lg px-4 py-3 text-foreground transition-all duration-300 outline-none placeholder:text-foreground/30 font-sans resize-none"
+                    className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium resize-none"
                   />
                 </div>
 
@@ -288,7 +293,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isSubmitting || isSuccess}
-                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-bold text-lg rounded-md transition-all duration-300 hover:shadow-[0_0_25px_rgba(139,92,246,0.5)] disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-base rounded-xl transition-all duration-300 hover:shadow-[0_6px_25px_rgba(99,102,241,0.3)] disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <AnimatePresence mode="wait">
                       {isSubmitting ? (
@@ -311,7 +316,7 @@ export default function Contact() {
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0 }}
-                          className="flex items-center gap-2 text-green-400"
+                          className="flex items-center gap-2 text-emerald-400"
                         >
                           <Check size={20} />
                           Message Sent!
@@ -337,12 +342,12 @@ export default function Contact() {
         </div>
 
         {/* Footer info */}
-        <div className="mt-28 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-sm text-foreground/40">
+        <div className="mt-28 pt-8 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 font-mono text-sm text-slate-400">
           <div>Designed & Built by Saksham Sharma &copy; {new Date().getFullYear()}</div>
           <div className="flex gap-6">
-            <a href="#about" className="hover:text-primary transition-colors">About</a>
-            <a href="#projects" className="hover:text-primary transition-colors">Projects</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
+            <a href="#about" className="hover:text-indigo-600 transition-colors">About</a>
+            <a href="#projects" className="hover:text-indigo-600 transition-colors">Projects</a>
+            <a href="#contact" className="hover:text-indigo-600 transition-colors">Contact</a>
           </div>
         </div>
       </div>

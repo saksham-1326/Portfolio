@@ -50,7 +50,7 @@ export default function Cursor() {
   return (
     <>
       <motion.div
-        className="fixed top-0 left-0 w-4 h-4 bg-primary rounded-full pointer-events-none z-[9999] mix-blend-screen"
+        className="fixed top-0 left-0 w-4 h-4 bg-slate-900 rounded-full pointer-events-none z-[9999]"
         animate={{
           x: mousePosition.x - 8,
           y: mousePosition.y - 8,
@@ -59,7 +59,7 @@ export default function Cursor() {
         transition={{ type: "spring", stiffness: 500, damping: 28, mass: 0.2 }}
       />
       <motion.div
-        className="fixed top-0 left-0 w-32 h-32 border border-secondary/30 rounded-full pointer-events-none z-[9998]"
+        className="fixed top-0 left-0 w-32 h-32 border border-indigo-500/20 rounded-full pointer-events-none z-[9998]"
         animate={{
           x: mousePosition.x - 64,
           y: mousePosition.y - 64,

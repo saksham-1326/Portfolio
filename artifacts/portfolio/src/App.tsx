@@ -18,10 +18,7 @@ function Router() {
 }
 
 function App() {
-  useEffect(() => {
-    // Force dark mode
-    document.documentElement.classList.add("dark");
-  }, []);
+
 
   return (
     <QueryClientProvider client={queryClient}>
