@@ -1,11 +1,18 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Points, PointMaterial } from "@react-three/drei";
 import * as random from "maath/random/dist/maath-random.esm";
 
 function ParticleBackground() {
   const ref = useRef<any>(null);
-  const sphere = random.inSphere(new Float32Array(5000), { radius: 1.5 }) as Float32Array;
+  const [sphere] = useState(() => {
+    const pts = random.inSphere(new Float32Array(3000), { radius: 1.5 }) as Float32Array;
+    // Safety check for NaN values
+    for (let i = 0; i < pts.length; i++) {
+      if (isNaN(pts[i])) pts[i] = 0;
+    }
+    return pts;
+  });
 
   useFrame((state, delta) => {
     if (ref.current) {
