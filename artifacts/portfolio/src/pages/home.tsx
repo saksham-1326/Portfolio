@@ -9,8 +9,11 @@ import Achievements from "@/components/sections/Achievements";
 import Skills from "@/components/sections/Skills";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
+import { useActiveSectionMetadata } from "@/hooks/useActiveSectionMetadata";
 
 export default function Home() {
+  useActiveSectionMetadata();
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,

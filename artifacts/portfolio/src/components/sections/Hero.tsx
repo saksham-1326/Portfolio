@@ -1,34 +1,10 @@
-import { useRef } from "react";
+import React, { Suspense } from "react";
 import { motion } from "framer-motion";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
-import * as random from "maath/random/dist/maath-random.esm";
 import { Button } from "@/components/ui/button";
 import { WebGLErrorBoundary } from "@/components/WebGLErrorBoundary";
 
-function ParticleBackground() {
-  const ref = useRef<any>();
-  const sphere = random.inSphere(new Float32Array(5000), { radius: 1.5 });
-
-  useFrame((state, delta) => {
-    ref.current.rotation.x -= delta / 10;
-    ref.current.rotation.y -= delta / 15;
-  });
-
-  return (
-    <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled={false}>
-        <PointMaterial
-          transparent
-          color="#8B5CF6"
-          size={0.005}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
-      </Points>
-    </group>
-  );
-}
+// Lazy load ParticleCanvas to optimize initial bundle size
+const ParticleCanvas = React.lazy(() => import("./ParticleCanvas"));
 
 export default function Hero() {
   const scrollTo = (id: string) => {
@@ -42,9 +18,9 @@ export default function Hero() {
     <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden pt-20">
       <div className="absolute inset-0 z-0 opacity-60">
         <WebGLErrorBoundary>
-          <Canvas camera={{ position: [0, 0, 1] }}>
-            <ParticleBackground />
-          </Canvas>
+          <Suspense fallback={<div className="w-full h-full bg-transparent" />}>
+            <ParticleCanvas />
+          </Suspense>
         </WebGLErrorBoundary>
       </div>
 
@@ -53,13 +29,13 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="font-mono text-secondary mb-4"
+          className="text-xs uppercase tracking-[0.25em] text-secondary font-bold mb-6 bg-secondary/10 px-4 py-1.5 rounded-full inline-block backdrop-blur-sm border border-secondary/20 font-mono"
         >
-          &gt; Hi, I'm
+          Hi, I'm
         </motion.div>
         
         <motion.h1 
-          className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4"
+          className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-4 text-gradient-premium"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
