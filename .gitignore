@@ -49,3 +49,6 @@ Thumbs.db
 .local/
 
 .vercel
+
+.env
+all_prompts.txt

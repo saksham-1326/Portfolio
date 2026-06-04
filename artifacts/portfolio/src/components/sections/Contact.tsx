@@ -7,6 +7,8 @@ export default function Contact() {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [honeypot, setHoneypot] = useState("");
+  const [errors, setErrors] = useState({ name: "", email: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -29,47 +31,106 @@ export default function Contact() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear inline error when typing
+    if (errors[name as keyof typeof errors]) {
+      setErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+  };
+
+  const validate = () => {
+    let valid = true;
+    const newErrors = { name: "", email: "", subject: "", message: "" };
+
+    if (!formData.name.trim()) {
+      newErrors.name = "Full Name is required.";
+      valid = false;
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email Address is required.";
+      valid = false;
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        newErrors.email = "Please enter a valid email address.";
+        valid = false;
+      }
+    }
+
+    if (!formData.subject.trim()) {
+      newErrors.subject = "Subject is required.";
+      valid = false;
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required.";
+      valid = false;
+    }
+
+    setErrors(newErrors);
+    return valid;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!validate()) {
       toast({
         variant: "destructive",
         title: "Validation Error",
-        description: "Please fill in all required fields (Name, Email, Message).",
+        description: "Please correct the errors in the form.",
       });
       return;
     }
 
     setIsSubmitting(true);
+    setIsSuccess(false);
 
     try {
-      const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
-      if (endpoint) {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        });
-        if (!response.ok) throw new Error("Failed to send message");
-      } else {
-        // Simulate API transmission delay
-        await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Determine the API endpoint:
+      // 1. If VITE_CONTACT_FORM_ENDPOINT is configured in env, use it.
+      // 2. Otherwise, if we are in local development (port 5173 / localhost) and no endpoint is defined,
+      //    we can route to the local Express API server (http://localhost:5000/api/contact).
+      // 3. By default (if no custom endpoint is configured), we submit directly from the client's browser
+      //    to FormSubmit.co's hashed endpoint. This passes Cloudflare bot protection since it runs in the user's browser.
+      let endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT || "https://formsubmit.co/ajax/el/vowexi";
+      
+      if (!import.meta.env.VITE_CONTACT_FORM_ENDPOINT && typeof window !== "undefined") {
+        const isLocalHost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+        if (isLocalHost && window.location.port === "5173") {
+          endpoint = "http://localhost:5000/api/contact";
+        }
+      }
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          ...formData,
+          _honeypot: honeypot, // hidden spam prevention honeypot
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message. Please try again.");
       }
 
       setIsSuccess(true);
       toast({
-        title: "Message Sent Successfully!",
-        description: "Thank you for reaching out. I'll get back to you shortly.",
+        title: "Message Sent!",
+        description: "Message sent successfully. I'll get back to you soon.",
       });
       setFormData({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setIsSuccess(false), 6000);
-    } catch (error) {
+      setHoneypot("");
+    } catch (error: any) {
       toast({
         variant: "destructive",
-        title: "Submission Error",
-        description: "Something went wrong. Please try again later or email directly.",
+        title: "Failed to send message",
+        description: error.message || "Failed to send message. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -186,7 +247,7 @@ export default function Contact() {
                   <span className="text-[10px] font-mono font-bold">LinkedIn</span>
                 </a>
                 <a 
-                  href="https://leetcode.com/saksham-sharma" 
+                  href="https://leetcode.com/u/saksham_1326/" 
                   target="_blank" 
                   rel="noreferrer" 
                   className="p-4 bg-white/70 border border-slate-100 rounded-2xl flex flex-col items-center justify-center gap-2 text-slate-600 hover:text-indigo-600 hover:border-indigo-600/10 hover:shadow-[0_10px_25px_rgba(99,102,241,0.03)] transition-all duration-300 cursor-pointer"
@@ -215,6 +276,18 @@ export default function Contact() {
               </h3>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Honeypot field for basic spam protection (hidden from real users) */}
+                <div className="hidden" aria-hidden="true">
+                  <input
+                    type="text"
+                    name="_honeypot"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Name Input */}
                   <div className="space-y-2">
@@ -230,8 +303,13 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Your Name"
                       disabled={isSubmitting || isSuccess}
-                      className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
+                      className={`w-full bg-white border ${
+                        errors.name ? "border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500"
+                      } focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium`}
                     />
+                    {errors.name && (
+                      <p className="text-xs text-rose-500 font-mono mt-1">{errors.name}</p>
+                    )}
                   </div>
 
                   {/* Email Input */}
@@ -248,26 +326,37 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="name@example.com"
                       disabled={isSubmitting || isSuccess}
-                      className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
+                      className={`w-full bg-white border ${
+                        errors.email ? "border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500"
+                      } focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium`}
                     />
+                    {errors.email && (
+                      <p className="text-xs text-rose-500 font-mono mt-1">{errors.email}</p>
+                    )}
                   </div>
                 </div>
 
                 {/* Subject Input */}
                 <div className="space-y-2">
                   <label htmlFor="subject" className="text-xs font-mono text-slate-500 font-bold block">
-                    Subject
+                    Subject <span className="text-indigo-600">*</span>
                   </label>
                   <input
                     id="subject"
                     type="text"
                     name="subject"
+                    required
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="What's this about?"
                     disabled={isSubmitting || isSuccess}
-                    className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium"
+                    className={`w-full bg-white border ${
+                      errors.subject ? "border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500"
+                    } focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium`}
                   />
+                  {errors.subject && (
+                    <p className="text-xs text-rose-500 font-mono mt-1">{errors.subject}</p>
+                  )}
                 </div>
 
                 {/* Message Textarea */}
@@ -284,8 +373,13 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="Write your message here..."
                     disabled={isSubmitting || isSuccess}
-                    className="w-full bg-white border border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium resize-none"
+                    className={`w-full bg-white border ${
+                      errors.message ? "border-rose-500 focus:ring-rose-500/10" : "border-slate-200 focus:border-indigo-500"
+                    } focus:ring-4 focus:ring-indigo-500/10 rounded-xl px-4 py-3.5 text-slate-800 transition-all duration-300 outline-none placeholder:text-slate-400 text-sm font-medium resize-none`}
                   />
+                  {errors.message && (
+                    <p className="text-xs text-rose-500 font-mono mt-1">{errors.message}</p>
+                  )}
                 </div>
 
                 {/* Submit button with animated states */}
@@ -308,7 +402,7 @@ export default function Contact() {
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>
-                          Sending Message...
+                          Sending message...
                         </motion.div>
                       ) : isSuccess ? (
                         <motion.div
@@ -319,7 +413,7 @@ export default function Contact() {
                           className="flex items-center gap-2 text-emerald-400"
                         >
                           <Check size={20} />
-                          Message Sent!
+                          Message sent successfully. I'll get back to you soon.
                         </motion.div>
                       ) : (
                         <motion.div
